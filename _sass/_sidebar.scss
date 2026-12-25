@@ -452,6 +452,7 @@
 
 @media screen and (min-width: #{$large}) and (max-width: #{$x-large - 1px}) {
   .sidebar .author__name { font-size: 1.375rem; }
+  .sidebar .author__bio { margin-inline: -0.5rem; }
   .sidebar .author__university,
   .sidebar .author__bio,
   .sidebar .author__email { font-size: $font-size-supporting; }
