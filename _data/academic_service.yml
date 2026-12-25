@@ -38,12 +38,26 @@ organisation_years:
 conference_years:
 - year: 2027
   entries:
-  - name: ICLR
-    role: Reviewer
-    url: https://iclr.cc/Conferences/2027
+  - name: ACM Multimedia
+    role: Area Chair
+    url: https://2027.acmmm.org/
   - name: AAAI
     role: Program Committee (PC)
     url: https://aaai.org/conference/aaai/aaai-27/
+  - name: HHAI
+    role: Program Committee (PC)
+    url: https://hhai-conference.org/2027/programme-committee/
+  - name: ICLR
+    role: Reviewer
+    url: https://iclr.cc/Conferences/2027
+  - name: ICML
+    role: Reviewer
+  - name: CVPR
+    role: Reviewer
+  - name: ICASSP
+    role: Reviewer
+  - name: IEEE FG
+    role: Reviewer
 - year: 2026
   entries:
   - name: NeurIPS
@@ -91,13 +105,21 @@ conference_years:
   - name: ACM Multimedia Asia
     role: Technical Program Committee (TPC)
 additional_conferences: []
-# 2025 Journal Impact Factor, released in 2026; checked 2026-10-25. Used only for sorting.
+# 2025 Journal Impact Factor, released in 2026. Used only for sorting.
 journal_impact_factor_year: 2025
 journals:
 - name: IEEE Transactions on Pattern Analysis and Machine Intelligence
   abbreviation: TPAMI
   role: Reviewer
   impact_factor: 20.4
+- name: Information Fusion
+  abbreviation: INFFUS
+  role: Reviewer
+  impact_factor: 17.4
+- name: IEEE Transactions on Image Processing
+  abbreviation: TIP
+  role: Reviewer
+  impact_factor: 15.3
 - name: IEEE Transactions on Biometrics, Behavior, and Identity Science
   abbreviation: TBIOM
   role: Reviewer
@@ -142,3 +164,7 @@ journals:
   abbreviation: ASOC
   role: Reviewer
   impact_factor: 7.8
+- name: Computer Vision and Image Understanding
+  abbreviation: CVIU
+  role: Reviewer
+  impact_factor: 3.6

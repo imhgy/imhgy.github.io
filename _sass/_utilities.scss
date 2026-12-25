@@ -943,6 +943,10 @@ a:not([href]) {
   }
 
   .service-committee-role--reviewer { color: $secondary-text-color; }
+  .service-committee-role--ac {
+    color: $achievement-color;
+    font-weight: $font-weight-semibold;
+  }
   .service-committee-role--pc { color: $committee-pc-color; }
   .service-committee-role--tpc { color: $committee-tpc-color; }
 
@@ -970,7 +974,14 @@ a:not([href]) {
       border-left: 1px solid $divider-color;
     }
 
-    > div {
+    dl {
+      display: grid;
+      align-content: start;
+      row-gap: inherit;
+      margin: 0;
+    }
+
+    [data-journal] {
       display: grid;
       grid-template-columns: 3.75rem minmax(0, 1fr);
       gap: 0 0.75rem;
@@ -987,10 +998,6 @@ a:not([href]) {
 
     dt { font-weight: $font-weight-semibold; }
     dd { text-wrap: balance; }
-
-    [data-journal="TAFFC"] dd { max-width: 12rem; }
-    [data-journal="BSPC"] dd { max-width: 14rem; }
-    [data-journal="IVC"] dd { max-width: 9rem; }
   }
 
   @media screen and (max-width: #{$x-large - 1px}) {
@@ -1035,7 +1042,8 @@ a:not([href]) {
       gap: 0.75rem;
 
       &::before { display: none; }
-      [data-journal] dd { max-width: none; }
+      // Recombine the two columns in impact-factor order.
+      dl { display: contents; }
     }
   }
 

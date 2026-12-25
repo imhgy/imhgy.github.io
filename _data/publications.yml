@@ -1,3 +1,10 @@
+- id: fair-image-classifiers
+  title: "Fair Image Classifiers Under Unknown Distribution Shifts"
+  authors: "Tangzheng Lian, Yijing Ren, Guanhe Huang, <span class=\"highlight\">Guanyu Hu</span>, Oya Celiktutan"
+  venue: "AAAI 2027"
+  url: https://arxiv.org/abs/2612.09088
+  oral: true
+
 - id: fairmt
   title: "FairMT: Fairness for Heterogeneous Multi-Task Learning"
   authors: "<span class=\"highlight\">Guanyu Hu</span>, Tangzheng Lian, Na Yan, Dimitrios Kollias, Xinyu Yang, Oya Celiktutan, Siyang Song, Zeyu Fu"

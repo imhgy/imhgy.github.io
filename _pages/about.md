@@ -39,6 +39,7 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
         <h3>Fair Domain Generalisation</h3>
         <p class="research-description">Learning models that sustain demographic fairness and predictive performance when deployed in unseen domains.</p>
         <ul class="research-works" aria-label="Related papers on Fair Domain Generalisation">
+          <li><a href="https://arxiv.org/abs/2612.09088">Fair Image Classifiers</a></li>
           <li><a href="https://arxiv.org/abs/2507.05823">Fair Domain Generalization</a></li>
         </ul>
       </div>
@@ -67,7 +68,7 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
         <p class="research-description">Using psychological theories and causal relationships to structure affective representations and guide model learning.</p>
         <ul class="research-works" aria-label="Related papers on Causal Learning">
           <li><a href="https://neurips.cc/virtual/2026/poster/148159">CausalAffect</a></li>
-          <li><a href="https://openaccess.thecvf.com/content/WACV2026/html/Hu_From_Cognitive_Priors_to_Instance_Semantics_A_Unified_Framework_for_WACV_2026_paper.html">Cognitive Priors</a></li>
+          <li><a href="https://openaccess.thecvf.com/content/WACV2026/html/Hu_From_Cognitive_Priors_to_Instance_Semantics_A_Unified_Framework_for_WACV_2026_paper.html">COIN</a></li>
         </ul>
       </div>
       <div class="research-topic">
@@ -87,6 +88,18 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
 
 <div class="news-list" markdown="1">
 
+- <time datetime="2026-12">2026.12:</time> <span class="news-body" markdown="span">🎉 One paper accepted at **AAAI 2027**: **[Fair Image Classifiers](https://arxiv.org/abs/2612.09088)** · <strong class="achievement-highlight">Oral</strong> (acceptance rate: <strong class="achievement-highlight news-rate">13.2%</strong>).
+</span>
+- <time datetime="2026-12">2026.12:</time> <span class="news-body" markdown="span">👨‍💻 Serving as an <strong class="achievement-highlight">Area Chair</strong> for **[ACM Multimedia 2027](https://2027.acmmm.org/)**.
+</span>
+- <time datetime="2026-12">2026.12:</time> <span class="news-body" markdown="span">👨‍💻 Serving on the **Program Committee** for **[HHAI 2027](https://hhai-conference.org/2027/programme-committee/ "6th International Conference on Hybrid Human-Artificial Intelligence")**.
+</span>
+- <time datetime="2026-11">2026.11:</time> <span class="news-body" markdown="span">📢 Delivered a **research talk** at the **[Centre for Machine Vision and Signal Analysis (CMVS)](https://www.oulu.fi/en/research-groups/centre-for-machine-vision-and-signal-analysis)**: “<em class="news-title">Toward Fair and Interpretable Affective Computing</em>”.
+</span>
+- <time datetime="2026-11">2026.11:</time> <span class="news-body" markdown="span">💻 Awarded <strong class="achievement-highlight">10,000 GPU billing units</strong> and <strong class="achievement-highlight">60,000 CPU billing units</strong> on **[CSC’s Roihu supercomputer](https://research.csc.fi/service/roihu/)** for **AffectCircuits**.
+</span>
+- <time datetime="2026-11">2026.11:</time> <span class="news-body" markdown="span">🏆 Awarded <strong class="achievement-highlight">5,000 GPU hours</strong> and <strong class="achievement-highlight">10,000 CPU core hours</strong> on the **[LUMI supercomputer](https://lumi-supercomputer.eu/)** as **Principal Investigator**.
+</span>
 - <time datetime="2026-10">2026.10:</time> <span class="news-body" markdown="span">🌱 Joined **Aalto University** as a **[HIIT Postdoctoral Fellow](https://www.hiit.fi/current-fellows/guanyu-hu)** with an affiliation at **[ELLIS Institute Finland](https://www.ellisinstitute.fi/)**.
 </span>
 - <time datetime="2026-10">2026.10:</time> <span class="news-body" markdown="span">🏆 Recognised as a <strong class="achievement-highlight">Top Reviewer</strong> for **NeurIPS 2026**.
@@ -208,6 +221,11 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
 <section class="awards-section" aria-label="Honors and Awards">
   <ul class="award-list">
     <li>
+      <strong class="achievement-highlight">🏆 CSC Computing Allocations</strong> | 2026
+      <em><a href="https://research.csc.fi/service/roihu/">Roihu</a> · Project Manager for “AffectCircuits: Causal Circuits of Affective Integration”.</em>
+      <em><a href="https://lumi-supercomputer.eu/">LUMI</a> · Principal Investigator for “Trustworthy and Interpretable Affective Computing on LUMI”.</em>
+    </li>
+    <li>
       <strong class="achievement-highlight">🏆 Top Reviewer</strong> | <a href="https://neurips.cc/Conferences/2026">NeurIPS 2026</a>
     </li>
     <li>
@@ -280,6 +298,8 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
             <span>{{ event.name | escape }}</span>
             {% if event.distinction %}
             <strong class="achievement-highlight service-distinction">{{ event.distinction }}</strong>
+            {% elsif event.role == 'Area Chair' %}
+            <span class="service-committee-role service-committee-role--ac">{{ event.role }}</span>
             {% elsif event.role contains 'Reviewer' %}
             <span class="service-committee-role service-committee-role--reviewer">Reviewer</span>
             {% elsif event.role contains 'Technical Program Committee' %}
@@ -308,15 +328,22 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
   <div class="service-group">
     <h2>Journal Reviewing</h2>
     <div class="section-panel">
-    <dl class="service-journals">
-      {% assign journals_by_impact = site.data.academic_service.journals | sort: 'impact_factor' | reverse %}
-      {% for journal in journals_by_impact %}
-      <div data-journal="{{ journal.abbreviation }}">
-        <dt>{{ journal.abbreviation }}</dt>
-        <dd>{{ journal.name | escape }}</dd>
+      <div class="service-journals">
+        {% assign journals_by_impact = site.data.academic_service.journals | sort: 'impact_factor' | reverse %}
+        {% for column in (0..1) %}
+        <dl>
+          {% for journal in journals_by_impact %}
+          {% assign journal_column = forloop.index0 | modulo: 2 %}
+          {% if journal_column == column %}
+          <div data-journal="{{ journal.abbreviation }}" style="order: {{ forloop.index0 }}">
+            <dt>{{ journal.abbreviation }}</dt>
+            <dd>{{ journal.name | escape }}</dd>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </dl>
+        {% endfor %}
       </div>
-      {% endfor %}
-    </dl>
     </div>
   </div>
 </section>
@@ -338,7 +365,7 @@ My research examines **the mechanisms and limits of AI’s understanding of huma
         {% for course in institution.items %}
         <li>
           <span class="teaching-course-name">{{ course.name | escape }} <span class="teaching-code">{{ course.code }}</span></span>
-          <span class="teaching-years">{{ course.period }}</span>
+          <span class="teaching-years">{{ course.years | join: '/' }}</span>
         </li>
         {% endfor %}
       </ul>
